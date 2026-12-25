@@ -13,3 +13,8 @@ uploads/
 .local/
 .playwright-mcp/
 artifacts/
+
+# Local agent / editor artifacts
+.agents/
+.commandcode/
+.context/
