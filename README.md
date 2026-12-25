@@ -185,9 +185,9 @@ Every payment surface says **"Sandbox ledger only. No real money is charged or t
 
 ---
 
-## 7. P0 trust and abuse hardening (built in this session)
+## 7. Trust & Abuse Hardening
 
-Source: the final war-prompt directive, reviewed item by item against the code. Files touched: `src/lib/domain.ts`, `src/server/services.ts`, `prisma/schema.prisma`, `prisma/seed.ts`, one migration, and tests.
+Key hardening areas implemented across `src/lib/domain.ts`, `src/server/services.ts`, `prisma/schema.prisma`, `prisma/seed.ts`, database migrations, and automated tests.
 
 ### 7.1 Scope lock - the client cannot silently re-scope a contract
 
@@ -375,23 +375,3 @@ Social feed, video calls, teams, subscriptions, crypto or blockchain reputation,
 - File storage is local disk and is not durable on serverless hosts. No cloud storage is provisioned.
 - Concurrency guarantees are enforced by conditional updates and unique constraints and were tested against a single-connection embedded database. Re-verify against an independent multi-session PostgreSQL server before production.
 - No AI provider is configured by default, so the demo exercises the labelled deterministic fallback. A live provider call has not been verified end to end.
-
----
-
-## 12. Uploading this to Git
-
-This repository currently has **zero commits** - every file is untracked. Before the first commit:
-
-1. Confirm `.gitignore` covers `.env`, `.local/`, `.next/`, `node_modules/`, `uploads/`, `test-results/` and `playwright-report/`.
-2. Run `git add .` and review `git status`: no secrets, no generated `.next` output, no uploaded demo files.
-3. Make sure both migrations are included (`prisma/migrations/**`). The schema cannot be rebuilt without them.
-4. Suggested first commit message: `CampusGig: student micro-task marketplace with evidence-backed work records and P0 trust hardening`.
-
-```bash
-git remote add origin https://github.com/VishnuVardhan-719/CampusGIG.git
-git add .
-git commit -m "CampusGig: student micro-task marketplace with evidence-backed work records and P0 trust hardening"
-git push -u origin main
-```
-
-Keep `DATABASE_URL`, `NEXTAUTH_SECRET` and any AI provider key out of the repository. `.env.example` documents every variable a fresh clone needs.
